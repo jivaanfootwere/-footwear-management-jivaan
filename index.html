@@ -109,10 +109,118 @@ function closeLightbox(){lb.classList.remove('open');lbImg.src='';document.body.
 document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
-const translations={'Home':'होम','About':'हमारे बारे में','Services':'सेवाएँ','Our Work':'हमारा कार्य','Contact':'संपर्क','Request a Quote ↗':'कोटेशन माँगें ↗','Temple & event footwear services':'मंदिर एवं कार्यक्रम फुटवियर सेवाएँ','Organised Footwear Management.':'व्यवस्थित फुटवियर प्रबंधन।','Seamless Guest Experience.':'अतिथियों के लिए सहज अनुभव।','Explore Our Services ↗':'हमारी सेवाएँ देखें ↗','Discuss Your Requirement':'अपनी आवश्यकता बताएँ','Who we are':'हम कौन हैं','Dedicated footwear management for temples and events.':'मंदिरों और कार्यक्रमों के लिए समर्पित फुटवियर प्रबंधन।','What we do':'हमारी सेवाएँ','Footwear services for every gathering.':'हर आयोजन के लिए फुटवियर सेवाएँ।','Where we serve':'हमारी सेवा के क्षेत्र','Support designed around your venue.':'आपके आयोजन स्थल के अनुसार सहायता।','The JIVAAN approach':'JIVAAN की कार्यशैली','Professional coordination. Organised execution.':'पेशेवर समन्वय। व्यवस्थित संचालन।','Our work':'हमारा कार्य','Footwear arrangements for real event needs.':'वास्तविक आयोजनों के लिए फुटवियर व्यवस्था।','Start a conversation':'बातचीत शुरू करें','Tell us about your event.':'अपने आयोजन के बारे में बताएँ।','Request a quotation':'कोटेशन का अनुरोध करें','Your event, your requirements.':'आपका आयोजन, आपकी आवश्यकताएँ।','Make footwear management one less thing to worry about.':'फुटवियर प्रबंधन की चिंता अब कम करें।','Footwear Stand Management':'फुटवियर स्टैंड प्रबंधन','Token & Identification':'टोकन एवं पहचान प्रणाली','Shoe & Slipper Collection':'जूते एवं चप्पल जमा करना','Footwear Counter Staff':'फुटवियर काउंटर कर्मचारी','Temple & Festival Services':'मंदिर एवं उत्सव सेवाएँ','Spiritual & Public Events':'धार्मिक एवं सार्वजनिक कार्यक्रम'};
-function setLanguage(hindi){document.documentElement.lang=hindi?'hi':'en';document.getElementById('langEnglish').classList.toggle('active',!hindi);document.getElementById('langHindi').classList.toggle('active',hindi);document.getElementById('langEnglish').setAttribute('aria-pressed',String(!hindi));document.getElementById('langHindi').setAttribute('aria-pressed',String(hindi));document.querySelectorAll('a,button,h1,h2,h3,.eyebrow,.kicker,.trust strong,.industry b,.projectlabel,.quoteaside p').forEach(el=>{if(!el.dataset.originalText)el.dataset.originalText=el.textContent;const t=el.dataset.originalText.trim();if(translations[t])el.textContent=hindi?translations[t]:t})}
-document.getElementById('langEnglish').addEventListener('click',()=>setLanguage(false));document.getElementById('langHindi').addEventListener('click',()=>setLanguage(true));
-
+const translations = {
+"TEMPLE • SPIRITUAL PROGRAMMES • RELIGIOUS FESTIVALS • EVENTS":"मंदिर • आध्यात्मिक कार्यक्रम • धार्मिक उत्सव • आयोजन",
+"Speak to our team: ":"हमारी टीम से बात करें: ",
+"FOOTWEAR MANAGEMENT":"जूता-चप्पल प्रबंधन",
+"Home":"मुखपृष्ठ","About":"परिचय","Services":"सेवाएँ","Our Work":"हमारे कार्य","Contact":"संपर्क","Request a Quote ↗":"मूल्य प्रस्ताव माँगें ↗",
+"Temple & event footwear services":"मंदिरों और आयोजनों के लिए जूता-चप्पल सेवाएँ",
+"Organised Footwear Management.":"व्यवस्थित जूता-चप्पल प्रबंधन।","Seamless Guest Experience.":"अतिथियों के लिए सहज अनुभव।",
+"FOOTWEAR STAND MANAGEMENT • TOKEN SYSTEMS":"जूता-चप्पल स्टैंड प्रबंधन • पर्ची प्रणाली",
+"SHOE & SLIPPER DEPOSIT • COLLECTION & RETURN":"जूते-चप्पल जमा करना • सुरक्षित रखना और लौटाना",
+"EVENT STAFF • TEMPLE & FESTIVAL SUPPORT":"आयोजन कर्मचारी • मंदिर और उत्सव सहायता",
+"Reliable footwear arrangements for temples, spiritual programmes, religious festivals and large gatherings.":"मंदिरों, आध्यात्मिक कार्यक्रमों, धार्मिक उत्सवों और बड़े आयोजनों के लिए भरोसेमंद जूता-चप्पल व्यवस्था।",
+"Explore Our Services ↗":"हमारी सेवाएँ देखें ↗","Discuss Your Requirement":"अपनी आवश्यकता बताएँ",
+"Since 1999":"वर्ष 1999 से","Experience in footwear stand services":"जूता-चप्पल स्टैंड सेवाओं का अनुभव",
+"Guest-Focused":"अतिथि-केंद्रित सेवा","Organised deposit and return process":"जूते-चप्पल जमा करने और लौटाने की व्यवस्थित प्रक्रिया",
+"Event-Based Support":"आयोजन के अनुसार सहायता","Arrangements planned for each venue":"हर आयोजन स्थल के लिए योजनाबद्ध व्यवस्था",
+"Clear Coordination":"स्पष्ट समन्वय","One point of contact for enquiries":"पूछताछ के लिए एक संपर्क",
+"Who we are":"हमारा परिचय","Dedicated footwear management for temples and events.":"मंदिरों और आयोजनों के लिए समर्पित जूता-चप्पल प्रबंधन।",
+"JIVAAN Footwear Management provides organised shoe and slipper stand services for temples, spiritual programmes, religious festivals and large gatherings. We help event organisers manage footwear counters with a planned process for receiving, arranging and returning footwear to guests.":"JIVAAN जूता-चप्पल प्रबंधन मंदिरों, आध्यात्मिक कार्यक्रमों, धार्मिक उत्सवों और बड़े आयोजनों के लिए व्यवस्थित जूता-चप्पल स्टैंड सेवाएँ प्रदान करता है। हम आयोजन प्रबंधकों को जूते-चप्पल प्राप्त करने, व्यवस्थित रखने और अतिथियों को वापस लौटाने की सुनियोजित व्यवस्था उपलब्ध कराते हैं।",
+"Our arrangements can include footwear stands, token-based identification, bag handling, trained counter staff and event-specific operating plans based on guest numbers, venue layout and programme timings.":"हमारी व्यवस्था में जूता-चप्पल स्टैंड, पर्ची के माध्यम से पहचान, थैलों का प्रबंधन, प्रशिक्षित काउंटर कर्मचारी और अतिथियों की संख्या, स्थल की बनावट तथा कार्यक्रम के समय के अनुसार संचालन योजना शामिल हो सकती है।",
+"JIVAAN FOOTWEAR MANAGEMENT / ORGANISED FOOTWEAR. THOUGHTFUL SERVICE.":"JIVAAN जूता-चप्पल प्रबंधन / व्यवस्थित सेवा। संवेदनशील देखभाल।",
+"What we do":"हमारी सेवाएँ","Footwear services for every gathering.":"हर आयोजन के लिए जूता-चप्पल सेवाएँ।",
+"Practical footwear management tailored to your venue, guest count and event schedule.":"आपके आयोजन स्थल, अतिथियों की संख्या और कार्यक्रम के समय के अनुसार जूता-चप्पल प्रबंधन।",
+"01 / FOOTWEAR OPERATIONS":"01 / जूता-चप्पल संचालन","Footwear Stand Management":"जूता-चप्पल स्टैंड प्रबंधन",
+"Organised shoe and slipper counters with designated receiving, storage and return arrangements.":"जूते-चप्पल प्राप्त करने, सुरक्षित रखने और लौटाने के लिए निर्धारित काउंटरों की व्यवस्थित व्यवस्था।",
+"Enquire about this service ↗":"इस सेवा के बारे में पूछें ↗",
+"02 / TOKEN SYSTEM":"02 / पर्ची प्रणाली","Token & Identification":"पर्ची और पहचान व्यवस्था",
+"Token-based identification to help match footwear with guests during collection and return.":"जूते-चप्पल जमा करते और लौटाते समय अतिथियों की पहचान के लिए पर्ची आधारित व्यवस्था।",
+"03 / DEPOSIT & RETURN":"03 / जमा करना और लौटाना","Shoe & Slipper Collection":"जूते-चप्पल जमा करना",
+"Coordinated receiving, arrangement, safekeeping and return of footwear to visitors.":"आगंतुकों के जूते-चप्पल प्राप्त करना, व्यवस्थित रखना, सुरक्षित रखना और वापस लौटाना।",
+"04 / EVENT WORKFORCE":"04 / आयोजन कर्मचारी","Footwear Counter Staff":"जूता-चप्पल काउंटर कर्मचारी",
+"Staff deployment planned around guest numbers, counter locations and event operating hours.":"अतिथियों की संख्या, काउंटरों के स्थान और आयोजन के समय के अनुसार कर्मचारियों की तैनाती।",
+"05 / TEMPLE PROGRAMMES":"05 / मंदिर कार्यक्रम","Temple & Festival Services":"मंदिर और उत्सव सेवाएँ",
+"Footwear arrangements for temple gatherings, religious celebrations and festival events.":"मंदिरों के आयोजनों, धार्मिक समारोहों और उत्सवों के लिए जूता-चप्पल की व्यवस्था।",
+"06 / LARGE GATHERINGS":"06 / बड़े आयोजन","Spiritual & Public Events":"आध्यात्मिक और सार्वजनिक आयोजन",
+"Footwear service planning for spiritual discourses, satsangs, community programmes and large events.":"आध्यात्मिक प्रवचनों, सत्संगों, सामुदायिक कार्यक्रमों और बड़े आयोजनों के लिए जूता-चप्पल सेवा की योजना।",
+"Where we serve":"हमारी सेवा के क्षेत्र","Support designed around your venue.":"आपके आयोजन स्थल के अनुसार सहायता।",
+"Footwear counter arrangements for events where guest movement, timing and smooth operations matter.":"ऐसे आयोजनों के लिए जूता-चप्पल काउंटर की व्यवस्था जहाँ अतिथियों की आवाजाही, समय और सुचारु संचालन महत्वपूर्ण हैं।",
+"Temples & Spiritual Centres":"मंदिर और आध्यात्मिक केंद्र","Daily services and major gatherings":"दैनिक सेवाएँ और बड़े आयोजन",
+"Religious Festivals":"धार्मिक उत्सव","Seasonal celebrations and special events":"मौसमी उत्सव और विशेष आयोजन",
+"Spiritual Discourses":"आध्यात्मिक प्रवचन","Kathas, satsangs and programmes":"कथा, सत्संग और कार्यक्रम",
+"Weddings & Celebrations":"विवाह और समारोह","Guest footwear counter support":"अतिथियों के जूता-चप्पल काउंटर की सहायता",
+"Corporate Events":"व्यावसायिक आयोजन","Organised visitor footwear services":"आगंतुकों के लिए व्यवस्थित जूता-चप्पल सेवाएँ",
+"Community Gatherings":"सामुदायिक आयोजन","Large guest-flow arrangements":"बड़ी संख्या में अतिथियों के आवागमन की व्यवस्था",
+"Public Programmes":"सार्वजनिक कार्यक्रम","Event-based counter operations":"आयोजन के अनुसार काउंटर संचालन",
+"Special Occasions":"विशेष अवसर","Custom plans for venue requirements":"आयोजन स्थल की आवश्यकता के अनुसार विशेष योजना",
+"The JIVAAN approach":"JIVAAN की कार्यशैली","Professional coordination. Organised execution.":"पेशेवर समन्वय। व्यवस्थित संचालन।",
+"01 / Understand":"01 / समझें","Understand your event":"अपने आयोजन को समझें",
+"We learn about the venue, schedule, expected guest count and footwear service requirements.":"हम आयोजन स्थल, समय-सारणी, संभावित अतिथियों की संख्या और जूता-चप्पल सेवा की आवश्यकताओं को समझते हैं।",
+"02 / Arrange":"02 / व्यवस्था करें","Plan the counter operations":"काउंटर संचालन की योजना बनाएँ",
+"We discuss stand layout, token process, staff requirements and guest movement.":"हम स्टैंड की बनावट, पर्ची प्रक्रिया, कर्मचारियों की आवश्यकता और अतिथियों की आवाजाही पर चर्चा करते हैं।",
+"03 / Coordinate":"03 / समन्वय करें","Support the event":"आयोजन में सहायता करें",
+"We aim for clear responsibilities, orderly footwear handling and responsive communication.":"हम स्पष्ट जिम्मेदारियों, जूते-चप्पलों के सुव्यवस्थित प्रबंधन और त्वरित संवाद पर ध्यान देते हैं।",
+"Our work":"हमारे कार्य","Footwear arrangements for real event needs.":"वास्तविक आयोजनों की आवश्यकताओं के लिए जूता-चप्पल व्यवस्था।",
+"Examples of JIVAAN footwear service materials and arrangements. Actual scope is planned according to each event.":"JIVAAN की जूता-चप्पल सेवा की सामग्री और व्यवस्थाओं के उदाहरण। वास्तविक सेवाओं का दायरा प्रत्येक आयोजन के अनुसार तय किया जाता है।",
+"Footwear operations":"जूता-चप्पल संचालन","Event footwear setup":"आयोजन में जूता-चप्पल व्यवस्था",
+"Stand arrangements":"स्टैंड की व्यवस्था","Footwear stand":"जूता-चप्पल स्टैंड",
+"Temple & event support":"मंदिर और आयोजन सहायता","Footwear counter service":"जूता-चप्पल काउंटर सेवा",
+"Start a conversation":"बातचीत शुरू करें","Tell us about your event.":"अपने आयोजन के बारे में बताएँ।",
+"Share your event date, venue, expected guest count and footwear requirements. Our team can discuss the next steps with you.":"अपने आयोजन की तारीख, स्थल, संभावित अतिथियों की संख्या और जूता-चप्पल संबंधी आवश्यकताएँ बताएँ। हमारी टीम आगे की प्रक्रिया पर आपसे चर्चा करेगी।",
+"Speak to us directly":"हमसे सीधे बात करें",
+"Service availability, scope and pricing are confirmed after requirement review.":"आवश्यकताओं की समीक्षा के बाद सेवा की उपलब्धता, कार्यक्षेत्र और मूल्य की पुष्टि की जाएगी।",
+"Request a quotation":"मूल्य प्रस्ताव का अनुरोध करें","Your event, your requirements.":"आपका आयोजन, आपकी आवश्यकताएँ।",
+"Full name *":"पूरा नाम *","Your name":"अपना नाम","Phone number *":"फ़ोन नंबर *","Your contact number":"अपना संपर्क नंबर",
+"Email address":"ईमेल पता","name@example.com":"name@example.com","Event / organisation":"आयोजन / संस्था","Temple, event or organisation":"मंदिर, आयोजन या संस्था",
+"Event date *":"आयोजन की तारीख *","Location *":"स्थान *","Area, city":"क्षेत्र, शहर","Expected guests":"संभावित अतिथियों की संख्या","e.g. 1,000 guests":"जैसे 1,000 अतिथि","Event duration":"आयोजन की अवधि","e.g. 2 days":"जैसे 2 दिन",
+"Footwear service requirements *":"जूता-चप्पल सेवा की आवश्यकताएँ *","Tell us about the number of counters, footwear stands, staff, timings and any special requirements...":"काउंटरों की संख्या, जूता-चप्पल स्टैंड, कर्मचारियों, समय और किसी विशेष आवश्यकता के बारे में बताएँ...",
+"Selecting “Send enquiry on WhatsApp” opens WhatsApp with your details prefilled. Review and send the message to submit your enquiry. This website does not store form entries.":"“WhatsApp पर पूछताछ भेजें” चुनने पर आपकी जानकारी के साथ WhatsApp खुलेगा। पूछताछ भेजने के लिए संदेश जाँचें और वहाँ भेजें। यह वेबसाइट फ़ॉर्म की जानकारी सुरक्षित नहीं रखती।",
+"Your enquiry details are ready in WhatsApp. Please review and press Send there.":"आपकी पूछताछ का विवरण WhatsApp में तैयार है। कृपया जाँचकर वहाँ भेजें।",
+"Send enquiry on WhatsApp ↗":"WhatsApp पर पूछताछ भेजें ↗",
+"Let's plan your event":"आइए, आपके आयोजन की योजना बनाएँ",
+"Make footwear management one less thing to worry about.":"जूता-चप्पल प्रबंधन की चिंता अब कम करें।",
+"Contact JIVAAN to discuss your footwear stand requirements.":"अपने जूता-चप्पल स्टैंड की आवश्यकताओं पर चर्चा करने के लिए JIVAAN से संपर्क करें।",
+"Call +91 99494 33342":"कॉल करें +91 99494 33342","WhatsApp Us ↗":"WhatsApp पर संपर्क करें ↗",
+"Organised footwear stand management for temples, spiritual programmes, religious festivals and events.":"मंदिरों, आध्यात्मिक कार्यक्रमों, धार्मिक उत्सवों और आयोजनों के लिए व्यवस्थित जूता-चप्पल स्टैंड प्रबंधन।",
+"Explore":"अन्य जानकारी","About JIVAAN":"JIVAAN का परिचय","Our Services":"हमारी सेवाएँ","Our Work":"हमारे कार्य",
+"Footwear Stand Management":"जूता-चप्पल स्टैंड प्रबंधन","Token Management":"पर्ची प्रबंधन","Collection & Return":"जमा करना और लौटाना","Temple & Event Support":"मंदिर और आयोजन सहायता",
+"WhatsApp Enquiries":"WhatsApp पर पूछताछ","Dedicated Footwear Stand & Token Management":"समर्पित जूता-चप्पल स्टैंड और पर्ची प्रबंधन",
+"© ":"© "," JIVAAN Footwear Management. All rights reserved.":" JIVAAN जूता-चप्पल प्रबंधन। सर्वाधिकार सुरक्षित।",
+"Open navigation":"नेविगेशन खोलें","Close image":"तस्वीर बंद करें","Expanded footwear service photograph":"जूता-चप्पल सेवा की विस्तृत तस्वीर",
+"Chat with JIVAAN on WhatsApp":"JIVAAN से WhatsApp पर बातचीत करें"
+};
+function applyLanguage(language){
+  const hindi=language==='hi';
+  document.documentElement.lang=language;
+  document.getElementById('langEnglish').classList.toggle('active',!hindi);
+  document.getElementById('langHindi').classList.toggle('active',hindi);
+  document.getElementById('langEnglish').setAttribute('aria-pressed',String(!hindi));
+  document.getElementById('langHindi').setAttribute('aria-pressed',String(hindi));
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    if(!node.__englishText) node.__englishText=node.nodeValue;
+    const original=node.__englishText;
+    const trimmed=original.trim();
+    if(!trimmed) continue;
+    const translated=translations[trimmed];
+    node.nodeValue=original.replace(trimmed, hindi?(translated||trimmed):trimmed);
+  }
+  const attrs=['placeholder','aria-label','alt','title'];
+  document.querySelectorAll('*').forEach(el=>attrs.forEach(attr=>{
+    if(!el.hasAttribute(attr)) return;
+    const key='data-en-'+attr;
+    if(!el.hasAttribute(key)) el.setAttribute(key,el.getAttribute(attr));
+    const original=el.getAttribute(key);
+    el.setAttribute(attr,hindi?(translations[original]||original):original);
+  }));
+  document.querySelector('meta[name="description"]').content=hindi
+    ?'JIVAAN मंदिरों, आध्यात्मिक कार्यक्रमों, धार्मिक उत्सवों और आयोजनों के लिए जूता-चप्पल स्टैंड, पर्ची, जमा करने और लौटाने की सेवाएँ प्रदान करता है।'
+    :'JIVAAN Footwear Management provides organised shoe and chappal stand services, token management, collection and return staff for temples, spiritual programmes and events in Hyderabad. Call or WhatsApp 99494 33342.';
+}
+document.getElementById('langEnglish').addEventListener('click',()=>applyLanguage('en'));
+document.getElementById('langHindi').addEventListener('click',()=>applyLanguage('hi'));
 document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const fields=[['Name',f.get('name')],['Phone',f.get('phone')],['Email',f.get('email')],['Event / organisation',f.get('event')],['Date',f.get('date')],['Location',f.get('location')],['Expected guests',f.get('guests')],['Duration',f.get('duration')],['Requirements',f.get('message')]];const body='Hello JIVAAN Footwear Management, I would like to enquire about your footwear services.\n\n'+fields.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n')+'\n\nPlease contact me to discuss this event.';document.getElementById('formToast').classList.add('show');window.open('https://wa.me/919949433342?text='+encodeURIComponent(body),'_blank','noopener');});
 </script>
 </body></html>
