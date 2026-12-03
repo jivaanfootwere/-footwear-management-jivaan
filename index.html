@@ -216,6 +216,9 @@ function applyLanguage(language){
     const original=el.getAttribute(key);
     el.setAttribute(attr,hindi?(translations[original]||original):original);
   }));
+  document.getElementById('langEnglish').textContent=hindi?'अंग्रेज़ी':'English';
+  document.getElementById('langHindi').textContent=hindi?'हिन्दी':'Hindi';
+  document.title=hindi?'JIVAAN जूता-चप्पल प्रबंधन | मंदिर और आयोजन सेवाएँ':'JIVAAN Footwear Management | Temple & Event Shoe Stand Services';
   document.querySelector('meta[name="description"]').content=hindi
     ?'JIVAAN मंदिरों, आध्यात्मिक कार्यक्रमों, धार्मिक उत्सवों और आयोजनों के लिए जूता-चप्पल स्टैंड, पर्ची, जमा करने और लौटाने की सेवाएँ प्रदान करता है।'
     :'JIVAAN Footwear Management provides organised shoe and chappal stand services, token management, collection and return staff for temples, spiritual programmes and events in Hyderabad. Call or WhatsApp 99494 33342.';
