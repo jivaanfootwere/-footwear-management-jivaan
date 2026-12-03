@@ -25,6 +25,67 @@
 @media(max-width:900px){.links{gap:15px}.servicegrid{grid-template-columns:repeat(2,1fr)}.industrygrid{grid-template-columns:repeat(2,1fr)}.quotewrap{gap:25px}.footergrid{grid-template-columns:1fr 1fr}.intro{gap:40px}}
 @media(max-width:680px){.container{width:min(100% - 32px,1160px)}.topline .container{justify-content:center}.topline span:first-child{display:none}.nav{height:70px}.menu{display:block}.links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px 22px 25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.links.open{display:flex}.links .navcta{text-align:center}.hero{min-height:610px;background-position:58% center}.hero-content{padding:80px 0}.hero p{font-size:15px}.trustgrid{grid-template-columns:1fr 1fr;gap:18px}.trust{padding:4px 10px;border:0}.trust:first-child{padding-left:10px}.intro{grid-template-columns:1fr;gap:40px}.introvisual{min-height:320px;margin-right:15px}.introcopy{order:-1}section{padding:72px 0}.servicegrid{grid-template-columns:1fr}.service{min-height:220px}.industrygrid{grid-template-columns:1fr 1fr}.whygrid{grid-template-columns:1fr;gap:25px}.projectgrid{grid-template-columns:1fr}.project{min-height:230px}.quotewrap{grid-template-columns:1fr}.quoteaside{padding:30px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.contactin{align-items:flex-start;flex-direction:column}.footergrid{grid-template-columns:1fr 1fr;gap:28px}.footergrid>div:first-child{grid-column:1/-1}.copyright{flex-direction:column}.wa{right:13px;bottom:13px;padding:12px 15px}}
 
+
+/* Premium visual refresh */
+:root{--navy:#0b1d35;--navy2:#142b49;--gold:#b28a49;--gold2:#e4c991;--paper:#f8f6f1;--line:#e8e1d5;--shadow:0 24px 65px rgba(11,29,53,.12)}
+body{background:#fbfaf7;color:#1c2a3c;letter-spacing:.005em}
+.topline{background:#08182c;padding:10px 0;font-size:10px;letter-spacing:.14em}
+.nav{height:88px;box-shadow:0 8px 28px rgba(11,29,53,.045)}
+.brandlogo{width:60px;height:60px}.brandname{font-size:18px;letter-spacing:.18em}
+.links{gap:25px;font-size:12px}.links a{transition:color .2s}
+.navcta,.btn{border-radius:3px;padding:14px 22px;letter-spacing:.045em}
+.hero{min-height:680px;background-size:cover;background-position:center;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 48%,rgba(216,189,135,.16),transparent 38%);z-index:-1}
+.hero:after{right:-170px;top:-170px;width:650px;height:650px;border:1px solid rgba(228,201,145,.28);box-shadow:0 0 0 55px rgba(228,201,145,.035),0 0 0 110px rgba(228,201,145,.025)}
+.hero-content{max-width:760px;padding:120px 0}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:#e8cf9d}
+.hero h1{font-size:clamp(44px,6.5vw,82px);line-height:1.04;letter-spacing:-.06em;max-width:720px}
+.hero p{font-size:15px;line-height:1.9;color:#e4e8ed;max-width:590px}
+.hero .actions{margin-top:28px}
+.truststrip{box-shadow:0 12px 35px rgba(11,29,53,.035)}
+.trustgrid{padding:30px 0}
+.trust{padding:5px 25px}.trust strong{font-size:13px;letter-spacing:.02em}.trust span{font-size:11px}
+section{padding:108px 0}
+.sectionhead{max-width:650px;margin-bottom:48px}
+.kicker{font-size:10px;letter-spacing:.24em}
+.sectionhead h2,.introcopy h2{font-size:clamp(34px,4.2vw,52px);line-height:1.12;letter-spacing:-.055em}
+.sectionhead p,.introcopy p{font-size:14px;line-height:1.85;color:#657184}
+.intro{gap:90px}
+.introvisual{min-height:520px;box-shadow:18px 18px 0 #eee8dc}
+.introvisual:after{display:none}
+.signature{font-size:10px;letter-spacing:.16em;line-height:1.8}
+.services{background:linear-gradient(180deg,#f2efe8,#f8f6f1)}
+.servicegrid{gap:18px}
+.service{min-height:310px;padding:30px 28px 28px;border:1px solid #e6dfd2;box-shadow:0 8px 24px rgba(11,29,53,.025);border-radius:3px}
+.service:before{content:"";display:block;width:34px;height:2px;background:var(--gold);margin-bottom:24px}
+.service .num{font-size:9px;letter-spacing:.16em;color:#9a7841}
+.service .symbol{top:28px;right:25px;color:#e8dfce;font-size:27px}
+.service h3{font-size:20px;line-height:1.25;margin:16px 0 12px;letter-spacing:-.025em}
+.service p{font-size:13px;line-height:1.8;color:#697487}
+.service a{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.service:hover{transform:translateY(-7px);box-shadow:0 22px 45px rgba(11,29,53,.10)}
+.industries{background:linear-gradient(135deg,#0a1b31,#142d4b);position:relative;overflow:hidden}
+.industries:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(228,201,145,.12);border-radius:50%;right:-220px;bottom:-260px;box-shadow:0 0 0 45px rgba(228,201,145,.025),0 0 0 90px rgba(228,201,145,.02)}
+.industries .container{position:relative;z-index:1}
+.industries .kicker{color:#dfc38e}
+.industrygrid{grid-template-columns:repeat(4,1fr);gap:12px}
+.industry{min-height:142px;padding:25px 22px;border:1px solid rgba(228,201,145,.22);background:rgba(255,255,255,.025);transition:.25s}
+.industry:before{content:"";display:block;width:22px;height:1px;background:#d9bd86;margin-bottom:19px}
+.industry:hover{background:rgba(255,255,255,.08);border-color:#c5a66e;transform:translateY(-4px)}
+.industry b{font-size:14px;line-height:1.4}.industry span{display:block;margin-top:8px;font-size:11px;line-height:1.6}
+.whygrid{gap:38px}.why{padding-top:24px}.why h3{font-size:19px}.why p{line-height:1.8}
+.projects{background:#f2efe8}.projectgrid{gap:18px}.project{border-radius:3px;box-shadow:0 12px 30px rgba(11,29,53,.10)}
+.projectlabel{padding:27px;font-size:17px}.projectlabel small{font-size:9px;letter-spacing:.2em}
+.quote{background:#fbfaf7}.quotewrap{gap:55px}.quoteaside{padding:48px 42px;background:linear-gradient(145deg,#0b1d35,#193655);box-shadow:14px 14px 0 #eee8dc}
+.quoteaside h2{font-size:39px;letter-spacing:-.05em}.quoteaside p{line-height:1.8}
+.field label{font-size:11px;letter-spacing:.03em}.field input,.field select,.field textarea{border-radius:3px;padding:14px 15px;background:#fff;border-color:#ded8cd}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(178,138,73,.12)}
+.contactband{background:#eee9df}.contactin h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
+.footer{background:#08182c}.footergrid{gap:48px}.footer h4{font-size:10px;letter-spacing:.2em}.footer li{font-size:12px}
+.wa{border-radius:4px;padding:15px 20px;box-shadow:0 12px 30px rgba(11,29,53,.18);letter-spacing:.03em}
+@media(max-width:900px){.intro{gap:50px}.industrygrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.nav{height:74px}.brandlogo{width:49px;height:49px}.brandname{font-size:15px}.hero{min-height:620px}.hero-content{padding:85px 0}.hero h1{font-size:clamp(42px,12vw,60px)}section{padding:76px 0}.introvisual{min-height:300px}.service{min-height:0;padding:27px 24px}.industry{min-height:125px;padding:20px 17px}.quotewrap{gap:32px}.quoteaside{box-shadow:8px 8px 0 #eee8dc}.footergrid{gap:25px}}
+
 </style>
 </head>
 <body>
@@ -37,9 +98,9 @@
 <main>
 <section class="hero" id="home" style="background-image:linear-gradient(90deg,rgba(11,27,49,.94) 0%,rgba(11,27,49,.78) 52%,rgba(11,27,49,.20) 100%)">
 <div class="container"><div class="hero-content"><div class="eyebrow">Temple & event footwear services</div>
-<h1>Organised Footwear Management.<br><em>Seamless Guest Experience.</em></h1>
-<p>FOOTWEAR STAND MANAGEMENT • TOKEN SYSTEMS<br>SHOE & SLIPPER DEPOSIT • COLLECTION & RETURN<br>EVENT STAFF • TEMPLE & FESTIVAL SUPPORT</p>
-<p>Reliable footwear arrangements for temples, spiritual programmes, religious festivals and large gatherings.</p>
+<h1>Footwear Care.<br><em>Smooth Events.</em></h1>
+<p>Shoe & slipper counter • Token system<br>Safe keeping • Quick return • Event staff</p>
+<p>We manage shoe and slipper counters at temples, festivals and events.</p>
 <div class="actions"><a class="btn gold" href="#services">Explore Our Services ↗</a><a class="btn outline" href="#contact">Discuss Your Requirement</a></div></div></div></section>
 <div class="truststrip"><div class="container trustgrid">
 <div class="trust"><strong>Since 1999</strong><span>Experience in footwear stand services</span></div>
@@ -47,11 +108,11 @@
 <div class="trust"><strong>Event-Based Support</strong><span>Arrangements planned for each venue</span></div>
 <div class="trust"><strong>Clear Coordination</strong><span>One point of contact for enquiries</span></div>
 </div></div>
-<section id="about"><div class="container intro"><div class="introvisual" role="img" aria-label="JIVAAN footwear stand and shoe rack arrangement"></div><div class="introcopy"><div class="kicker">Who we are</div><h2>Dedicated footwear management for temples and events.</h2>
-<p>JIVAAN Footwear Management provides organised shoe and slipper stand services for temples, spiritual programmes, religious festivals and large gatherings. We help event organisers manage footwear counters with a planned process for receiving, arranging and returning footwear to guests.</p>
-<p>Our arrangements can include footwear stands, token-based identification, bag handling, trained counter staff and event-specific operating plans based on guest numbers, venue layout and programme timings.</p>
+<section id="about"><div class="container intro"><div class="introvisual" role="img" aria-label="JIVAAN footwear stand and shoe rack arrangement"></div><div class="introcopy"><div class="kicker">Who we are</div><h2>Shoe and slipper service for temples and events.</h2>
+<p>We set up and manage shoe and slipper counters for temples, festivals and events. Our team receives, sorts and returns footwear in an organised way.</p>
+<p>We can provide stands, tokens and counter staff. Each plan is based on the guest count, venue and event time.</p>
 <div class="signature">JIVAAN FOOTWEAR MANAGEMENT &nbsp; / &nbsp; ORGANISED FOOTWEAR. THOUGHTFUL SERVICE.</div></div></div></section>
-<section class="services" id="services"><div class="container"><div class="sectionhead"><div class="kicker">What we do</div><h2>Footwear services for every gathering.</h2><p>Practical footwear management tailored to your venue, guest count and event schedule.</p></div>
+<section class="services" id="services"><div class="container"><div class="sectionhead"><div class="kicker">What we do</div><h2>Services for your event.</h2><p>Simple plans based on your venue, guest count and event time.</p></div>
 <div class="servicegrid">
 <article class="service"><span class="num">01 / FOOTWEAR OPERATIONS</span><span class="symbol">◇</span><h3>Footwear Stand Management</h3><p>Organised shoe and slipper counters with designated receiving, storage and return arrangements.</p><a href="#contact">Enquire about this service ↗</a></article>
 <article class="service"><span class="num">02 / TOKEN SYSTEM</span><span class="symbol">✦</span><h3>Token & Identification</h3><p>Token-based identification to help match footwear with guests during collection and return.</p><a href="#contact">Enquire about this service ↗</a></article>
@@ -60,10 +121,10 @@
 <article class="service"><span class="num">05 / TEMPLE PROGRAMMES</span><span class="symbol">⬡</span><h3>Temple & Festival Services</h3><p>Footwear arrangements for temple gatherings, religious celebrations and festival events.</p><a href="#contact">Enquire about this service ↗</a></article>
 <article class="service"><span class="num">06 / LARGE GATHERINGS</span><span class="symbol">⌂</span><h3>Spiritual & Public Events</h3><p>Footwear service planning for spiritual discourses, satsangs, community programmes and large events.</p><a href="#contact">Enquire about this service ↗</a></article>
 </div></div></section>
-<section class="industries"><div class="container"><div class="sectionhead"><div class="kicker">Where we serve</div><h2>Support designed around your venue.</h2><p>Footwear counter arrangements for events where guest movement, timing and smooth operations matter.</p></div><div class="industrygrid">
+<section class="industries"><div class="container"><div class="sectionhead"><div class="kicker">Where we serve</div><h2>Where we can help.</h2><p>We serve temples, festivals, weddings and other events.</p></div><div class="industrygrid">
 <div class="industry"><b>Temples & Spiritual Centres</b><span>Daily services and major gatherings</span></div><div class="industry"><b>Religious Festivals</b><span>Seasonal celebrations and special events</span></div><div class="industry"><b>Spiritual Discourses</b><span>Kathas, satsangs and programmes</span></div><div class="industry"><b>Weddings & Celebrations</b><span>Guest footwear counter support</span></div><div class="industry"><b>Corporate Events</b><span>Organised visitor footwear services</span></div><div class="industry"><b>Community Gatherings</b><span>Large guest-flow arrangements</span></div><div class="industry"><b>Public Programmes</b><span>Event-based counter operations</span></div><div class="industry"><b>Special Occasions</b><span>Custom plans for venue requirements</span></div>
 </div></div></section>
-<section><div class="container"><div class="sectionhead"><div class="kicker">The JIVAAN approach</div><h2>Professional coordination. Organised execution.</h2></div><div class="whygrid">
+<section><div class="container"><div class="sectionhead"><div class="kicker">The JIVAAN approach</div><h2>Clear planning. Smooth service.</h2></div><div class="whygrid">
 <div class="why"><div class="kicker">01 / Understand</div><h3>Understand your event</h3><p>We learn about the venue, schedule, expected guest count and footwear service requirements.</p></div>
 <div class="why"><div class="kicker">02 / Arrange</div><h3>Plan the counter operations</h3><p>We discuss stand layout, token process, staff requirements and guest movement.</p></div>
 <div class="why"><div class="kicker">03 / Coordinate</div><h3>Support the event</h3><p>We aim for clear responsibilities, orderly footwear handling and responsive communication.</p></div>
@@ -77,7 +138,7 @@
 <article class="service" style="min-height:220px;padding:0"><img src="file_00000000a2c08211ab74a4211da24127.png" alt="JIVAAN event footwear arrangement" style="width:100%;height:220px;object-fit:contain;background:#fff"></article>
 <article class="service" style="min-height:220px;padding:0"><img src="file_00000000f4e0823082acc24618d92c56.png" alt="JIVAAN footwear service display" style="width:100%;height:220px;object-fit:contain;background:#fff"></article>
 </div></div></section>
-<section class="quote" id="contact"><div class="container quotewrap"><aside class="quoteaside"><div class="kicker">Start a conversation</div><h2>Tell us about your event.</h2><div class="goldline"></div><p>Share your event date, venue, expected guest count and footwear requirements. Our team can discuss the next steps with you.</p><p>Speak to us directly</p><a href="tel:+919949433342">+91 99494 33342 ↗</a><p style="margin-top:30px;font-size:11px">Service availability, scope and pricing are confirmed after requirement review.</p></aside>
+<section class="quote" id="contact"><div class="container quotewrap"><aside class="quoteaside"><div class="kicker">Start a conversation</div><h2>Tell us about your event.</h2><div class="goldline"></div><p>Tell us the date, place and guest count. We will discuss your needs.</p><p>Speak to us directly</p><a href="tel:+919949433342">+91 99494 33342 ↗</a><p style="margin-top:30px;font-size:11px">Service availability, scope and pricing are confirmed after requirement review.</p></aside>
 <div><div class="kicker">Request a quotation</div><h2 style="font-size:30px;margin-bottom:24px">Your event, your requirements.</h2>
 <form id="quoteForm"><div class="formgrid">
 <div class="field"><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your name"></div>
@@ -91,7 +152,7 @@
 <div class="field full"><label for="message">Footwear service requirements *</label><textarea id="message" name="message" required placeholder="Tell us about the number of counters, footwear stands, staff, timings and any special requirements..."></textarea></div>
 </div><p class="formnote">Selecting “Send enquiry on WhatsApp” opens WhatsApp with your details prefilled. Review and send the message to submit your enquiry. This website does not store form entries.</p><div id="formToast" class="toast" role="status">Your enquiry details are ready in WhatsApp. Please review and press Send there.</div><button class="btn gold" type="submit">Send enquiry on WhatsApp ↗</button></form>
 </div></div></section>
-<div class="contactband"><div class="container contactin"><div><div class="kicker">Let's plan your event</div><h2>Make footwear management one less thing to worry about.</h2><p>Contact JIVAAN to discuss your footwear stand requirements.</p></div><div class="actions"><a class="btn" href="tel:+919949433342">Call +91 99494 33342</a><a class="btn gold" href="https://wa.me/919949433342" target="_blank" rel="noopener">WhatsApp Us ↗</a></div></div></div>
+<div class="contactband"><div class="container contactin"><div><div class="kicker">Let's plan your event</div><h2>Let our team manage the footwear counter.</h2><p>Contact JIVAAN to discuss your footwear stand requirements.</p></div><div class="actions"><a class="btn" href="tel:+919949433342">Call +91 99494 33342</a><a class="btn gold" href="https://wa.me/919949433342" target="_blank" rel="noopener">WhatsApp Us ↗</a></div></div></div>
 </main>
 <footer class="footer"><div class="container"><div class="footergrid">
 <div><a class="brand" href="#home"><img class="brandlogo" src="group/assets/jivaan-group-logo.svg" alt="JIVAAN logo"><div class="brandname">JIVAAN<small>FOOTWEAR MANAGEMENT</small></div></a><p>Organised footwear stand management for temples, spiritual programmes, religious festivals and events.</p></div>
@@ -191,6 +252,23 @@ const translations = {
 "Chat with JIVAAN on WhatsApp":"JIVAAN से WhatsApp पर बातचीत करें"
 };
 translations['Speak to our team:']='हमारी टीम से बात करें:';translations['JIVAAN Footwear Management. All rights reserved.']='JIVAAN जूता-चप्पल प्रबंधन। सर्वाधिकार सुरक्षित।';translations['JIVAAN FOOTWEAR MANAGEMENT / ORGANISED FOOTWEAR. THOUGHTFUL SERVICE.']='JIVAAN जूता-चप्पल प्रबंधन / व्यवस्थित सेवा। संवेदनशील देखभाल।';
+
+Object.assign(translations,{
+"Footwear Care.":"जूता-चप्पल सेवा।","Smooth Events.":"आयोजन आसान।",
+"Shoe & slipper counter • Token system":"जूता-चप्पल काउंटर • पर्ची व्यवस्था",
+"Safe keeping • Quick return • Event staff":"सुरक्षित रखाव • जल्दी वापसी • आयोजन कर्मचारी",
+"We manage shoe and slipper counters at temples, festivals and events.":"हम मंदिरों, उत्सवों और आयोजनों में जूता-चप्पल काउंटर संभालते हैं।",
+"Shoe and slipper service for temples and events.":"मंदिरों और आयोजनों के लिए जूता-चप्पल सेवा।",
+"We set up and manage shoe and slipper counters for temples, festivals and events. Our team receives, sorts and returns footwear in an organised way.":"हम मंदिरों, उत्सवों और आयोजनों में जूता-चप्पल काउंटर लगाते और संभालते हैं। हमारी टीम जूते-चप्पल लेकर उन्हें सही तरीके से वापस करती है।",
+"We can provide stands, tokens and counter staff. Each plan is based on the guest count, venue and event time.":"हम स्टैंड, पर्ची और काउंटर कर्मचारी दे सकते हैं। योजना अतिथियों की संख्या, जगह और समय के अनुसार बनती है।",
+"Services for your event.":"आपके आयोजन के लिए सेवाएँ।",
+"Simple plans based on your venue, guest count and event time.":"जगह, अतिथियों की संख्या और समय के अनुसार आसान योजना।",
+"Where we can help.":"हम कहाँ सेवा देते हैं।",
+"We serve temples, festivals, weddings and other events.":"हम मंदिरों, उत्सवों, विवाह और अन्य आयोजनों में सेवा देते हैं।",
+"Clear planning. Smooth service.":"साफ योजना। अच्छी सेवा।",
+"Let our team manage the footwear counter.":"जूता-चप्पल काउंटर हमारी टीम को संभालने दें।",
+"Tell us the date, place and guest count. We will discuss your needs.":"तारीख, जगह और अतिथियों की संख्या बताएँ। हम आपकी ज़रूरत पर बात करेंगे।"
+});
 function applyLanguage(language){
   const hindi=language==='hi';
   document.documentElement.lang=language;
