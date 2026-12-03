@@ -190,6 +190,7 @@ const translations = {
 "Open navigation":"नेविगेशन खोलें","Close image":"तस्वीर बंद करें","Expanded footwear service photograph":"जूता-चप्पल सेवा की विस्तृत तस्वीर",
 "Chat with JIVAAN on WhatsApp":"JIVAAN से WhatsApp पर बातचीत करें"
 };
+translations['Speak to our team:']='हमारी टीम से बात करें:';translations['JIVAAN Footwear Management. All rights reserved.']='JIVAAN जूता-चप्पल प्रबंधन। सर्वाधिकार सुरक्षित।';translations['JIVAAN FOOTWEAR MANAGEMENT / ORGANISED FOOTWEAR. THOUGHTFUL SERVICE.']='JIVAAN जूता-चप्पल प्रबंधन / व्यवस्थित सेवा। संवेदनशील देखभाल।';
 function applyLanguage(language){
   const hindi=language==='hi';
   document.documentElement.lang=language;
@@ -204,7 +205,7 @@ function applyLanguage(language){
     const original=node.__englishText;
     const trimmed=original.trim();
     if(!trimmed) continue;
-    const translated=translations[trimmed];
+    const translated=translations[trimmed.replace(/\s+/g,' ')];
     node.nodeValue=original.replace(trimmed, hindi?(translated||trimmed):trimmed);
   }
   const attrs=['placeholder','aria-label','alt','title'];
@@ -221,6 +222,6 @@ function applyLanguage(language){
 }
 document.getElementById('langEnglish').addEventListener('click',()=>applyLanguage('en'));
 document.getElementById('langHindi').addEventListener('click',()=>applyLanguage('hi'));
-document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const fields=[['Name',f.get('name')],['Phone',f.get('phone')],['Email',f.get('email')],['Event / organisation',f.get('event')],['Date',f.get('date')],['Location',f.get('location')],['Expected guests',f.get('guests')],['Duration',f.get('duration')],['Requirements',f.get('message')]];const body='Hello JIVAAN Footwear Management, I would like to enquire about your footwear services.\n\n'+fields.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n')+'\n\nPlease contact me to discuss this event.';document.getElementById('formToast').classList.add('show');window.open('https://wa.me/919949433342?text='+encodeURIComponent(body),'_blank','noopener');});
+document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const fields=[['Name',f.get('name')],['Phone',f.get('phone')],['Email',f.get('email')],['Event / organisation',f.get('event')],['Date',f.get('date')],['Location',f.get('location')],['Expected guests',f.get('guests')],['Duration',f.get('duration')],['Requirements',f.get('message')]];const hindi=document.documentElement.lang==='hi';const hiLabels=['नाम','फ़ोन','ईमेल','आयोजन / संस्था','तारीख','स्थान','संभावित अतिथि','अवधि','आवश्यकताएँ'];const body=(hindi?'नमस्कार JIVAAN जूता-चप्पल प्रबंधन, मुझे आपकी सेवाओं के बारे में जानकारी चाहिए।':'Hello JIVAAN Footwear Management, I would like to enquire about your footwear services.')+'\n\n'+fields.filter(x=>x[1]).map(x=>(hindi?hiLabels[['Name','Phone','Email','Event / organisation','Date','Location','Expected guests','Duration','Requirements'].indexOf(x[0])]:x[0])+': '+x[1]).join('\n')+'\n\n'+(hindi?'कृपया इस आयोजन के बारे में चर्चा करने के लिए मुझसे संपर्क करें।':'Please contact me to discuss this event.');document.getElementById('formToast').classList.add('show');window.open('https://wa.me/919949433342?text='+encodeURIComponent(body),'_blank','noopener');});
 </script>
 </body></html>
